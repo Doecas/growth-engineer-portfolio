@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #0c1222;
+  --muted: #5b6577;
+  --surface: #eef1f5;
+  --surface-hover: #e4e9f0;
+  --border: #d5dbe6;
+  --accent: #0f6e6a;
+  --accent-hover: #0c5a57;
+  --accent-foreground: #f4fffd;
+  --accent-soft: #d8efec;
+  --warn: #9a3412;
+  --warn-soft: #ffedd5;
+  --ring: #0f6e6a;
+  --ink: #0c1222;
+  --ink-foreground: #f4f6f9;
+  --ink-muted: #b7c0ce;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, white);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+
+.prose-case h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.prose-case ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.prose-case li {
+  margin: 0.35rem 0;
+}
